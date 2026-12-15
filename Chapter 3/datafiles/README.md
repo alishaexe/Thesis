@@ -20,13 +20,11 @@ The scripts still read from the paths in the last column, not from this folder.
   [arXiv:2002.04615](https://arxiv.org/abs/2002.04615) (ref. [1] in the thesis). The curves
   are distributed with the paper's data release on Zenodo.
 - `sensitivity_curves_NG15yr_fullPTA.txt`: NANOGrav 15-year data set, sensitivity curves
-  released with the 15-year gravitational-wave background papers (Agazie et al. 2023). Add the
-  exact citation and download link before making the repository public.
+  released with the 15-year gravitational-wave background papers (Agazie et al. 2023). 
 - `ps2.npy`, `PS.npy`, `jaxOmeg.npy`: computed for this thesis.
 - The Ω_GW data table typed into `JaxIntegration.py` and `OmegGW_NoComps.py` (x⋆ from 0.2 to
   1300) is from a collaborator's (Gianmassimo's) calculation. It is the "Numerical" curve in
-  Fig. 3.3. Record where it came from (for example a Mathematica notebook) before publishing.
-
+  Fig. 3.3. 
 ## Outputs written by the scripts
 
 | File | Written by |
