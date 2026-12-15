@@ -11,8 +11,7 @@
 | `strain_SKA.dat` | SKA power-law integrated sensitivity curve, 10 header rows; columns log₁₀ f (Hz), log₁₀ h²Ω. Plotted in Figs. 3.4 and 3.5. | `OmegGW_NoComps.py` | `/Users/alisha/Documents/Vec_DM/datafiles/strain_SKA.dat` |
 | `strain_IPTA.dat` | IPTA power-law integrated sensitivity curve, same format as `strain_SKA.dat`. Plotted in Figs. 3.4 and 3.5. | `OmegGW_NoComps.py` | `/Users/alisha/Documents/Vec_DM/datafiles/strain_IPTA.dat` |
 
-The scripts still read from the paths in the last column, not from this folder. Until the paths
-are updated (ISSUES.md, B1), copy the files to those locations or edit the paths locally.
+The scripts still read from the paths in the last column, not from this folder. 
 
 ## Sources
 
@@ -27,15 +26,6 @@ are updated (ISSUES.md, B1), copy the files to those locations or edit the paths
 - The Ω_GW data table typed into `JaxIntegration.py` and `OmegGW_NoComps.py` (x⋆ from 0.2 to
   1300) is from a collaborator's (Gianmassimo's) calculation. It is the "Numerical" curve in
   Fig. 3.3. Record where it came from (for example a Mathematica notebook) before publishing.
-
-Before making the repository public, check the licences of the NANOGrav and Schmitz files
-allow redistribution; otherwise link to them instead of including them.
-
-## Not in a file
-
-The superPIXIE (Ω = 10⁻⁹ for 10⁻¹⁵ to 10⁻¹¹ Hz) and CMB (Ω = 10⁻¹⁶ for 10⁻¹⁸ to 10⁻¹⁶ Hz)
-regions in Figs. 3.5 and 3.6 are drawn as flat lines inside `OmegGW_NoComps.py`
-(`pixie()` and `cmb()`), not loaded from data.
 
 ## Outputs written by the scripts
 
