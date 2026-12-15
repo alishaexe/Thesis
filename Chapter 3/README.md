@@ -13,8 +13,6 @@ The scripts are kept exactly as they were used for the thesis. Known problems ar
 ```
 ch3/
 ├── README.md
-├── ISSUES.md
-├── requirements.txt
 ├── data/                          # input data files (see data/README.md)
 │   ├── ps2.npy                    # numerical spectrum x⋆²|T|² (written by transfer_plot.py)
 │   ├── PS.npy                     # earlier version of ps2.npy
@@ -52,10 +50,6 @@ ch3/
 4. **`gw_spectrum/OmegGW_NoComps.py`** only makes plots. It uses the x⋆ grid
    from `jaxOmeg.npy` and the fit (3.65), rescales it for each case (σ₀ and f⋆), and plots it
    over the detector sensitivity curves.
-
-`legacy/Integration.py` is an earlier NumPy version of `JaxIntegration.py` (Riemann sums,
-x⋆ from 0.2 to 300). It does not run top to bottom as it stands (ISSUES.md, C1) and is kept
-as a record only.
 
 ## What each script produces in the thesis
 
@@ -96,10 +90,6 @@ Python 3 with:
 - `jax` (only for `JaxIntegration.py`)
 - `joblib` (only for `legacy/Integration.py`)
 
-`legacy/Integration.py` also imports `scipy.misc.derivative`, `quadrature` and `romberg`,
-which were removed from SciPy (1.12 and 1.15), so it needs an older SciPy to import at all.
-
-Install with `pip install -r requirements.txt`.
 
 ## Data files
 
