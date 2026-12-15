@@ -110,8 +110,7 @@ for what each one is and which script reads it.
 | `SNR.py`, `fisher_all.py`, `LogNormalSensitivityCurves.py` | none |
 
 The scripts still read from hard-coded paths (mostly absolute paths on the author's machine),
-not from `data/`. To run them, copy the files to those paths or edit the paths locally. This
-is logged in ISSUES.md.
+not from `data/`. To run them, copy the files to those paths or edit the paths locally. 
 
 ## Running
 
