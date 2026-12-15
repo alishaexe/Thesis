@@ -3,8 +3,7 @@
 Two kinds of file: detector sensitivity curves that `Compare_Plots.py` draws behind the total
 spectra, and the Ω_GW runs that `Allinone.py` writes and every plotting script reads. The scripts do
 not read from this folder: the curves come from the paths in `fnl_config.EXTERNAL_DATA`
-(`fnl_config.py` lines 121–133) and the runs from `fnl_config.DATA_DIR`. Until the paths are
-changed (ISSUES.md, B10), copy the files to those locations or edit `fnl_config.py` locally.
+(`fnl_config.py` lines 121–133) and the runs from `fnl_config.DATA_DIR`. copy the files to those locations or edit `fnl_config.py` locally.
 
 ## Detector curves (`fnl_config.EXTERNAL_DATA`)
 
@@ -75,9 +74,6 @@ Other folders written under `DATA_DIR`:
   `base`, `seed7`, `seed123`, `quarter`, `tmax2`; by default for `lognormal` and `Mono` with PL
   running.
 
-Whether to put the Ω_GW arrays in the repository is up to you: they take hours to regenerate, and
-each is small (300 × 5 numbers), so including the 30 `.npy` files and their `_settings.json` would
-let anyone remake every figure with `make_all_plots.py` without JAX.
 
 ## Sources
 
@@ -89,11 +85,8 @@ let anyone remake every figure with `make_all_plots.py` without JAX.
   [arXiv:2002.04615](https://arxiv.org/abs/2002.04615).
 - `sensitivity_curves_NG15yr_fullPTA.txt`: NANOGrav 15-year data set (Agazie et al. 2023).
 - `decigo_PLS.npy`, `LIGOVIRGOdesignsensitivity.csv`, `LIGOsensitivity.csv`, `MuARES.csv`,
-  `Theia.csv`: source not recorded in the code. Add the reference for each before making the
-  repository public.
+  `Theia.csv`
 
-Before making the repository public, check that the external curves can be redistributed;
-otherwise link to them instead of including them.
 
 ## Outputs written by the scripts
 
