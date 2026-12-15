@@ -20,15 +20,6 @@
 The scripts still read from the paths in the last column, not from this folder. Until the paths
 are updated (ISSUES.md, B6), copy the files to those locations or edit the paths locally.
 
-Before making the repository public, check that `Rtab.dat` and `ciao4.dat` can be
-redistributed, and cite their original sources here.
-
-## Not included
-
-| File | Why |
-|---|---|
-| `ftablisa.npy` | Only used by `legacy/BrokenPowerLawSensitivityCurves.py`. |
-| `et.txt`, `lisa.txt`, LISA-only and ET-only LNS files | Single-detector cluster outputs; only referenced in commented-out code. |
 
 ## Outputs written by the scripts
 
