@@ -21,8 +21,7 @@ the LISA curves were made in Chapter 2 and the PTA/SKA curves are the ones used 
 - `strain_SKA.dat`, `strain_IPTA.dat`: K. Schmitz, *New sensitivity curves for
   gravitational-wave signals from cosmological phase transitions*, JHEP 01 (2021) 097,
   [arXiv:2002.04615](https://arxiv.org/abs/2002.04615) (ref. [1] in the thesis).
-- `sensitivity_curves_NG15yr_fullPTA.txt`: NANOGrav 15-year data set (Agazie et al. 2023). Add the
-  exact citation and download link before making the repository public.
+- `sensitivity_curves_NG15yr_fullPTA.txt`: NANOGrav 15-year data set (Agazie et al. 2023). 
 
 
 ## Outputs written by the scripts
