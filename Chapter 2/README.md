@@ -15,6 +15,13 @@ ch2/
 ├── ISSUES.md
 ├── requirements.txt
 ├── data/                       # input data files (see data/README.md)
+│   ├── Rtab.dat                # LISA numerical response
+│   ├── ciao4.dat               # ET-D sensitivity table
+│   ├── PLS.npy                 # combined PLS curve (Fig. 2.4)
+│   ├── combo.txt               # combined BPLS curve from the cluster, h²Ω
+│   ├── BPLS.npy                # combo.txt in Ω (Fig. 2.6)
+│   ├── PLS_combined.npy        # combined PLS curve (loaded by PhaseTransitions.py)
+│   └── combo-lnls.txt          # combined LNS curve from the cluster, h²Ω (Fig. 2.8)
 ├── sensitivity_curves/
 │   ├── Sensitivity_curves.py               # nominal LISA + ET curves, PLS curves
 │   ├── BPLSsen.py                          # BPL integrated sensitivity (BPLS) curves
@@ -97,10 +104,20 @@ Install with `pip install -r requirements.txt`.
 
 ## Data files
 
-See [data/README.md](data/README.md). The scripts read their inputs from hard-coded paths
-(mostly absolute paths on the author's machine), so to run them you need to place the data
-files and either edit the paths or run from a directory that matches them. This is logged in
-ISSUES.md.
+`data/` holds the seven input files the scripts need. See [data/README.md](data/README.md)
+for what each one is and which script reads it.
+
+| Needed by | Files |
+|---|---|
+| `Sensitivity_curves.py`, `BPLSsen.py` | `Rtab.dat`, `ciao4.dat` |
+| `CosmicStrings.py` | `Rtab.dat`, `ciao4.dat`, `PLS.npy`, `combo.txt` |
+| `PhaseTransitions.py` | `Rtab.dat`, `ciao4.dat`, `BPLS.npy`, `PLS_combined.npy` |
+| `Inflation.py` | `Rtab.dat`, `ciao4.dat`, `combo-lnls.txt` |
+| `SNR.py`, `fisher_all.py`, `LogNormalSensitivityCurves.py` | none |
+
+The scripts still read from hard-coded paths (mostly absolute paths on the author's machine),
+not from `data/`. To run them, copy the files to those paths or edit the paths locally. This
+is logged in ISSUES.md.
 
 ## Running
 
