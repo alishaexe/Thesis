@@ -10,8 +10,7 @@ The chapter is based on arXiv:2608.24883, but the numbers here supersede the pap
 "Relation to Ref. [116]" in Sec. 5.1): exact power-law running, the corrected weight on the d₁₂
 leg of eq. (5.11), f̄_NL = 3, and logarithmic sampling with a midpoint angular grid.
 
-The scripts are kept exactly as they were used for the thesis, byte for byte. Known problems are
-logged in [ISSUES.md](ISSUES.md) and will be addressed after the viva.
+The scripts are kept exactly as they were used for the thesis.
 
 ## Layout
 
@@ -43,37 +42,7 @@ ch5/
     ├── sensitivity_curves_NG15yr_fullPTA.txt  # NANOGrav 15-yr (as in Chapters 3 and 4)
     ├── strain_SKA.dat                         # SKA PLIS (Schmitz, arXiv 2002.04615)
     ├── strain_IPTA.dat                        # IPTA PLIS (Schmitz, arXiv 2002.04615)
-    │   # written by Allinone.py: columns (k/k⋆, Ω_total, Ω⁽⁰⁾, Ω⁽¹⁾, Ω⁽²⁾), each with a matching *_settings.json
-    ├── OmegaGW_mask_sca_dep_pl_Mono.npy
-    ├── OmegaGW_mask_non_sca_dep_pl_Mono.npy
-    ├── OmegaGW_mask_sca_dep_tanh_Mono.npy
-    ├── OmegaGW_mask_non_sca_dep_tanh_Mono.npy
-    ├── OmegaGW_mask_sca_dep_pl_lognormal.npy
-    ├── OmegaGW_mask_non_sca_dep_pl_lognormal.npy
-    ├── OmegaGW_mask_sca_dep_tanh_lognormal.npy
-    ├── OmegaGW_mask_non_sca_dep_tanh_lognormal.npy
-    ├── OmegaGW_mask_sca_dep_pl_Gaussian.npy
-    ├── OmegaGW_mask_non_sca_dep_pl_Gaussian.npy
-    ├── OmegaGW_mask_sca_dep_tanh_Gaussian.npy
-    ├── OmegaGW_mask_non_sca_dep_tanh_Gaussian.npy
-    ├── OmegaGW_mask_sca_dep_pl_PL_alpha1.npy
-    ├── OmegaGW_mask_non_sca_dep_pl_PL_alpha1.npy
-    ├── OmegaGW_mask_sca_dep_tanh_PL_alpha1.npy
-    ├── OmegaGW_mask_non_sca_dep_tanh_PL_alpha1.npy
-    ├── OmegaGW_mask_sca_dep_pl_BPL_alpha1_beta5.npy
-    ├── OmegaGW_mask_non_sca_dep_pl_BPL_alpha1_beta5.npy
-    ├── OmegaGW_mask_sca_dep_tanh_BPL_alpha1_beta5.npy
-    ├── OmegaGW_mask_non_sca_dep_tanh_BPL_alpha1_beta5.npy
-    ├── OmegaGW_mask_sca_dep_pl_DBPL_nl2_nm0_nh-3.npy
-    ├── OmegaGW_mask_non_sca_dep_pl_DBPL_nl2_nm0_nh-3.npy
-    ├── OmegaGW_mask_sca_dep_tanh_DBPL_nl2_nm0_nh-3.npy
-    ├── OmegaGW_mask_non_sca_dep_tanh_DBPL_nl2_nm0_nh-3.npy
-    ├── OmegaGW_mask_sca_dep_pl_DBPL_nl4_nm-1_nh-4.npy
-    ├── OmegaGW_mask_non_sca_dep_pl_DBPL_nl4_nm-1_nh-4.npy
-    ├── OmegaGW_mask_sca_dep_tanh_DBPL_nl4_nm-1_nh-4.npy
-    ├── OmegaGW_mask_non_sca_dep_tanh_DBPL_nl4_nm-1_nh-4.npy
-    ├── OmegaGW_mask_sca_dep_tanh_USR.npy      # USR: tanh running only
-    └── OmegaGW_mask_non_sca_dep_tanh_USR.npy
+    
 ```
 
 ### Why the scripts are all in one folder
@@ -89,7 +58,7 @@ Unlike Chapters 2–4, the scripts are not split into subfolders, and they shoul
 Moving any of them into a subfolder would break these links, and fixing that would mean editing
 code, so the flat layout is kept.
 
-There is no `legacy/` folder: `Allinone.py` still contains the old leading-log running
+`Allinone.py` still contains the old leading-log running
 (`nfform = "log"`) as an option, kept only to reproduce the paper's runs.
 
 ## How the stages fit together
@@ -135,7 +104,7 @@ python sobol_vs_random.py      # 5. Fig. 5.24
 
 Before running, set `BASE_DIR`, `LISA_ET_DIR` and `VEC_DM_DIR` in `fnl_config.py` (lines 108–119)
 to your own folders and create `DATA_DIR` and `PLOT_DIR`; the scripts save into them but do not
-create them (except the `quick/` and `convergence/` subfolders). See ISSUES.md, B10.
+create them (except the `quick/` and `convergence/` subfolders).
 
 Each script can also be run cell by cell (the `# %%` markers work in Spyder and VS Code).
 
@@ -219,28 +188,14 @@ Python 3 with:
 - `matplotlib-label-lines` (imported as `labellines` by `Allinone.py` and `Compare_Plots.py`; not
   actually used, but the import must succeed)
 
-Install with `pip install -r requirements.txt`.
-
 ## Data files
 
 See [data/README.md](data/README.md). The detector curves are read from the paths in
 `fnl_config.EXTERNAL_DATA`, not from `data/`; the Ω_GW runs are written to and read from
 `fnl_config.DATA_DIR`.
 
-## Files referenced but not included
-
-- `cosmo_redshift.py`: mentioned in comments in `fnl_config.py` (lines 82, 180), `Allinone.py`
-  (line 837), `shape_statistic.py` (line 19) and a commented-out import in `Compare_Plots.py`
-  (line 8). Nothing imports it, so the scripts run without it; the redshift factor actually used is
-  the constant 2.9×10⁻⁵ in `Compare_Plots.py`.
-- `tune_amplitude.py`: mentioned in a comment in `fnl_config.py` (line 85). Not needed to run
-  anything.
-
-Either add them to the repository or remove the references (ISSUES.md, B6).
-
 ## Files the scripts create in this folder
 
 `run_all.py`, `convergence_test.py` and `make_all_plots.py` write a `logs/` folder here, and the
 first two write temporary `_tmp_run_*.py` / `_tmp_conv_*.py` files that are deleted after each
-run. `Allinone.py` writes `.fnl_last_run.json` in `BASE_DIR`. None of these belong in the
-repository; add `logs/` and `_tmp_*.py` to `.gitignore`.
+run. `Allinone.py` writes `.fnl_last_run.json` in `BASE_DIR`. 
