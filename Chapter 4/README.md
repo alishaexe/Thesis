@@ -4,16 +4,13 @@ Code for Chapter 4 of the thesis: the scale profile Π(κ) of the magnetic field
 spectral index n_B (eqs. 4.42–4.46), and the gravitational wave background it induces
 (eqs. 4.82–4.83), compared with LISA and pulsar timing sensitivities (Sec. 4.3).
 
-The scripts are kept exactly as they were used for the thesis, byte for byte. Known problems are
-logged in [ISSUES.md](ISSUES.md) and will be addressed after the viva.
+The scripts are kept exactly as they were used for the thesis.
 
 ## Layout
 
 ```
 ch4/
 ├── README.md
-├── ISSUES.md
-├── requirements.txt
 ├── data/                     # input data files (see data/README.md)
 ├── magnetic_spectrum/
 │   ├── plotmag1.py           # Π(κ) and n_B(κ) for Π₀ = 10⁶; Fig. 4.1 (left and right)
@@ -23,7 +20,7 @@ ch4/
     └── plotOGWv3.py          # the same Ω_GW placed at f⋆ = 0.1 Hz and 5e-8 Hz over detector curves; Fig. 4.3
 ```
 
-There is no `legacy/` folder for this chapter. `plotOGWv3.py` is a later version of `plotOGW.py`,
+`plotOGWv3.py` is a later version of `plotOGW.py`,
 but both make figures in the thesis (Fig. 4.2 and Fig. 4.3 respectively), so both are kept as
 current code.
 
@@ -73,7 +70,6 @@ Line numbers are as shown in an editor (see the note on line endings below).
 | f⋆ | 0.1 Hz and 5×10⁻⁸ Hz | `plotOGWv3.py` lines 197, 265 | same (Fig. 4.3 caption) |
 | h for SKA/IPTA | 0.68 | `plotOGWv3.py` line 239 | not stated; Chapter 2 uses 0.67 |
 
-`HI = 1e-6`, `h0 = 0.67` and `ORD` are defined in both `gw_spectrum` scripts but not used.
 
 ## Requirements
 
@@ -85,13 +81,12 @@ Python 3 with:
 - `sympy` (only for `plotmag1.py`)
 - `matplotlib-label-lines` (imported as `labellines`; only for `plotOGWv3.py`)
 
-Install with `pip install -r requirements.txt`.
 
 ## Data files
 
 See [data/README.md](data/README.md). Only `plotOGWv3.py` reads data files: two LISA curves made
 in Chapter 2 and the three PTA/SKA curves also used in Chapter 3. The scripts read them from
-absolute paths on the author's machine, not from `data/`.
+absolute paths, not from `data/`.
 
 ## Running
 
@@ -102,9 +97,3 @@ markers work in Spyder and VS Code). The `magnetic_spectrum` scripts take second
 `plotmag1.py` and `plotOGW.py` create `~/Documents/Magnetogenesis/Plots` if it does not exist
 and save their figures there.
 
-### Note on line endings
-
-`plotmag1.py` and `plotOGWv3.py` use old Mac line endings (CR only), while `PLfit.py` and
-`plotOGW.py` use Unix line endings (LF). Python reads both, and editors such as Spyder and VS Code
-display them normally, but GitHub and `git diff` may show the CR-only files as a single line.
-They have been left as they are (ISSUES.md, B1).
