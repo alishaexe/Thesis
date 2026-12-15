@@ -12,8 +12,6 @@ The scripts are kept exactly as they were used for the thesis. Known problems ar
 ```
 ch2/
 ├── README.md
-├── ISSUES.md
-├── requirements.txt
 ├── data/                       # input data files (see data/README.md)
 │   ├── Rtab.dat                # LISA numerical response
 │   ├── ciao4.dat               # ET-D sensitivity table
@@ -51,9 +49,7 @@ The folders follow the order the work runs in:
    spectra and computes SNRs and Fisher forecasts directly.
 
 Keeping the computations separate from the plotting means a figure can be restyled without
-recomputing the curves. After the viva, the three `benchmark_spectra/` scripts (which share
-most of their code) could be merged into one plotting script, and the noise curves could move
-into a shared module so every stage uses the same definitions (see ISSUES.md, A1 to A3).
+recomputing the curves. 
 
 ## What each script produces in the thesis
 
@@ -100,8 +96,6 @@ Python 3 with:
 - `matplotlib`
 - `getdist` (only for `fisher_all.py` and `legacy/FisherInflation.py`)
 
-Install with `pip install -r requirements.txt`.
-
 ## Data files
 
 `data/` holds the seven input files the scripts need. See [data/README.md](data/README.md)
@@ -129,5 +123,3 @@ markers work in Spyder and VS Code). Rough run times:
 - `Sensitivity_curves.py`, `LogNormalSensitivityCurves.py`: minutes to tens of minutes.
 - `BPLSsen.py`: 75³ ≈ 420,000 SNR integrals for the combined curve, so hours on a laptop;
   this is the version run on the cluster.
-- `legacy/BrokenPowerLawSensitivityCurves.py`: the ET and combined grids as configured
-  (`itera = 1000`) are far too large to run; see ISSUES.md.
