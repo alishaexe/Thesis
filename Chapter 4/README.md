@@ -12,6 +12,11 @@ The scripts are kept exactly as they were used for the thesis.
 ch4/
 ├── README.md
 ├── data/                     # input data files (see data/README.md)
+│   ├── BPLS_lisa.npy         # LISA-only BPLS curve, (f, Ω); made in Chapter 2
+│   ├── lisanom.npy           # LISA nominal sensitivity, (f, Ω); made in Chapter 2
+│   ├── sensitivity_curves_NG15yr_fullPTA.txt   # NANOGrav 15-yr sensitivity curve
+│   ├── strain_SKA.dat        # SKA PLIS curve (Schmitz, arXiv 2002.04615)
+│   └── strain_IPTA.dat       # IPTA PLIS curve (Schmitz, arXiv 2002.04615)                    # input data files (see data/README.md)
 ├── magnetic_spectrum/
 │   ├── plotmag1.py           # Π(κ) and n_B(κ) for Π₀ = 10⁶; Fig. 4.1 (left and right)
 │   └── PLfit.py              # power-law fit to the growth of Π(κ); check of n_B ≈ 4.75, no thesis figure
