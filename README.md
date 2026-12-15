@@ -39,17 +39,9 @@ produce, the parameters used, the data files they need, and how long they take t
 └── ch5/             # Ch. 5: non-Gaussian scalar-induced GW spectra, shape statistic and convergence tests
 ```
 
-Each chapter folder has its own `README.md`, `requirements.txt` and `data/` folder (with a
+Each chapter folder has its own `README.md`, and `data/` folder (with a
 `data/README.md` describing every file and its source).
 
-## Requirements
-
-All code is Python 3. Each chapter has its own `requirements.txt`, so you can install only
-what one chapter needs:
-
-```
-pip install -r ch2/requirements.txt
-```
 
 Across the whole repository the packages used are:
 
@@ -61,7 +53,6 @@ Across the whole repository the packages used are:
 | `matplotlib-label-lines` (imported as `labellines`) | Chapters 3, 4 and 5 |
 | `getdist` | Chapter 2 (Fisher corner plots) |
 | `sympy` | Chapter 4 |
-| `joblib` | Chapter 3 (legacy script only) |
 
 To install everything at once:
 
@@ -69,9 +60,6 @@ To install everything at once:
 pip install numpy "scipy>=1.10" matplotlib jax matplotlib-label-lines getdist sympy joblib
 ```
 
-The legacy NumPy integration script in Chapter 3 (`ch3/legacy/Integration.py`) imports SciPy
-functions that have since been removed, so it needs an older SciPy than the rest of the code.
-See [ch3/README.md](ch3/README.md).
 
 ## Data shared across chapters
 
