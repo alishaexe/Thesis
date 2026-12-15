@@ -17,8 +17,7 @@
 
 `SNR.py` and `fisher_all.py` need no data files.
 
-The scripts still read from the paths in the last column, not from this folder. Until the paths
-are updated (ISSUES.md, B6), copy the files to those locations or edit the paths locally.
+The scripts still read from the paths in the last column, not from this folder.  copy the files to those locations or edit the paths locally.
 
 
 ## Outputs written by the scripts
